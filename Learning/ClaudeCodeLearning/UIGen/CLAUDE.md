@@ -56,6 +56,10 @@ npm run db:reset     # Reset SQLite database
 
 The route uses `claude-haiku-4-5` with prompt caching (`cacheControl: "ephemeral"`) on the system prompt. The system prompt lives in `src/lib/prompts/generation.tsx`.
 
+## Code Style
+
+Use comments sparingly. Only add a comment when the **why** is non-obvious — a hidden constraint, a subtle invariant, or a workaround for a specific bug. Do not comment what the code does.
+
 ## Tech Stack
 
 - **Next.js 15** (App Router, Turbopack, React 19, TypeScript 5)
