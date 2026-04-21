@@ -1,6 +1,6 @@
 # UIGen
 
-> **Note:** This project is referenced from the [Claude Code in Action](https://www.anthropic.com/claude-code) course to explore and learn practical uses of Claude Code on a real-world project.
+> **Note:** This project is referenced from the [Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action) course to explore and learn practical uses of Claude Code on a real-world project.
 
 AI-powered React component generator with live preview.
 
