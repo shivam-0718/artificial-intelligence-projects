@@ -10,6 +10,28 @@ interface MessageListProps {
   isLoading?: boolean;
 }
 
+function getToolLabel(toolName: string, args: Record<string, unknown>, state: string): string {
+  if (toolName === "str_replace_editor") {
+    const command = args?.command as string;
+    const path = args?.path as string;
+    const file = path ? path.split("/").pop() : null;
+    const inProgress = state !== "result";
+    if (command === "create") return inProgress ? `Creating ${file ?? "file"}…` : `Created ${file ?? "file"}`;
+    if (command === "str_replace" || command === "insert") return inProgress ? `Editing ${file ?? "file"}…` : `Modified ${file ?? "file"}`;
+    if (command === "view") return inProgress ? `Reading ${file ?? "file"}…` : `Read ${file ?? "file"}`;
+    if (command === "undo_edit") return "Undoing last edit";
+  }
+  if (toolName === "file_manager") {
+    const command = args?.command as string;
+    const path = args?.path as string;
+    const file = path ? path.split("/").pop() : null;
+    const inProgress = state !== "result";
+    if (command === "delete") return inProgress ? `Deleting ${file ?? "file"}…` : `Deleted ${file ?? "file"}`;
+    if (command === "rename") return inProgress ? `Renaming ${file ?? "file"}…` : `Renamed ${file ?? "file"}`;
+  }
+  return toolName;
+}
+
 export function MessageList({ messages, isLoading }: MessageListProps) {
   if (messages.length === 0) {
     return (
@@ -76,17 +98,18 @@ export function MessageList({ messages, isLoading }: MessageListProps) {
                             );
                           case "tool-invocation":
                             const tool = part.toolInvocation;
+                            const label = getToolLabel(tool.toolName, tool.args as Record<string, unknown>, tool.state);
                             return (
-                              <div key={partIndex} className="inline-flex items-center gap-2 mt-2 px-3 py-1.5 bg-neutral-50 rounded-lg text-xs font-mono border border-neutral-200">
+                              <div key={partIndex} className="inline-flex items-center gap-2 mt-2 px-3 py-1.5 bg-neutral-50 rounded-lg text-xs border border-neutral-200">
                                 {tool.state === "result" && tool.result ? (
                                   <>
-                                    <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-                                    <span className="text-neutral-700">{tool.toolName}</span>
+                                    <div className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></div>
+                                    <span className="text-neutral-700">{label}</span>
                                   </>
                                 ) : (
                                   <>
-                                    <Loader2 className="w-3 h-3 animate-spin text-blue-600" />
-                                    <span className="text-neutral-700">{tool.toolName}</span>
+                                    <Loader2 className="w-3 h-3 animate-spin text-blue-600 flex-shrink-0" />
+                                    <span className="text-neutral-700">{label}</span>
                                   </>
                                 )}
                               </div>
