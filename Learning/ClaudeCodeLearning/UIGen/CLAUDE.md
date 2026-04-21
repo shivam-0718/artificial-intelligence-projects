@@ -56,6 +56,12 @@ npm run db:reset     # Reset SQLite database
 
 The route uses `claude-haiku-4-5` with prompt caching (`cacheControl: "ephemeral"`) on the system prompt. The system prompt lives in `src/lib/prompts/generation.tsx`.
 
+## Database Schema
+
+For the authoritative database structure — models, fields, relations, and constraints — always refer to `prisma/schema.prisma`. Do not infer schema details from application code alone; the schema file is the single source of truth.
+
+Currently defined models: `User`, `Project` (SQLite via Prisma ORM).
+
 ## Code Style
 
 Use comments sparingly. Only add a comment when the **why** is non-obvious — a hidden constraint, a subtle invariant, or a workaround for a specific bug. Do not comment what the code does.
